@@ -48,7 +48,7 @@ function prepareQuiz() {
         if (mutations[0].target.firstElementChild) {
             observer.disconnect();
             document.querySelectorAll("input").forEach((input) => {
-                let hintContainer = document.createElement("div");
+                let hintContainer = document.createElement("span");
                 hintContainer.classList.add("hint");
                 let answer = input.nextElementSibling.getAttribute("data-content");
                 if (answer.includes(";")) {
