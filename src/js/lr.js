@@ -56,6 +56,9 @@ async function main() {
     if(document.querySelector("#keyboard")){
         useKeyboard() //use your real keyboard instead of the screen one; As of now, used only for hangman
     }
+    if(document.querySelector("#answers") && document.querySelector("#smile")){
+        await prepMatching();
+    }
 
     //-------------------------------------------------------------SOLVE
     solveButton.addEventListener("click", () => {
@@ -70,6 +73,8 @@ async function main() {
                 dropdownSolver();
             }else if(document.querySelector("#keyboard")){
                 hangmanSolver();
+            }else if(document.querySelector("#answers") && document.querySelector("#smile")){
+                matchingSolver();
             }
             else{
                 console.log("quiz")
@@ -107,6 +112,8 @@ async function main() {
                 dropdownHelper();
             }else if(document.querySelector("#keyboard")){
                 hangmanHelper();
+            }else if(document.querySelector("#answers") && document.querySelector("#smile")){
+                matchingHelper();
             }else{
                 quizHelper();
             }
