@@ -1,4 +1,3 @@
-console.log("learningapps");
 const api = typeof browser !== "undefined" ? browser : chrome;
 
 let HELP = false;
@@ -36,7 +35,7 @@ function setButtons(){
     helpButton.style.display=HELP?"":"none"
     solveButton.style.display=SOLVE?"":"none"
 }
-function toggleHelp(btn){
+function toggleHelp(){
     showHelp=!showHelp
     if(showHelp){
         helpButton.classList.add("btn-help-activated")
@@ -58,6 +57,9 @@ async function main() {
     }
     if(document.querySelector("#answers") && document.querySelector("#smile")){
         await prepMatching();
+    }   
+    if (document.querySelector("#tab")) {
+        await prepTable();
     }
 
     //-------------------------------------------------------------SOLVE
@@ -84,7 +86,11 @@ async function main() {
             crosswordSolver();
         }else if(document.querySelector("#boxcard")){
             memorySolver()
-        } else{
+        } 
+        else if (document.querySelector("#tab")) {
+            tableSolver();
+        }
+        else{
             console.log("Unknown game")
         }
     });
@@ -121,7 +127,12 @@ async function main() {
             crosswordHelper();
         }else if(document.querySelector("#boxcard")){
             alert("Pomoc nie jest tu dostępna bo common, zrobisz to chyba cnie? Wystarczy klikać")
-        }else{
+        }
+        else if (document.querySelector("#tab")) {
+            toggleHelp();
+            tableHelper();
+        }
+        else{
             console.log("Unknown game")
         }
     });

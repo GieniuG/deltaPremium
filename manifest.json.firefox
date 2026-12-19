@@ -1,6 +1,6 @@
 {
     "manifest_version": 3,
-    "version":"2.5.3",
+    "version":"2.5.4",
     "name": "DeltaPremium",
     "permissions": [
         "activeTab",
@@ -35,6 +35,7 @@
                 "./src/js/functions/oppositesFunctions.js",
                 "./src/js/functions/hangmanFunctions.js",
                 "./src/js/functions/matchingFunctions.js",
+                "./src/js/functions/tableFunctions.js",
                 "./src/js/functions/memoryFunctions.js"
             ],
             "css": [

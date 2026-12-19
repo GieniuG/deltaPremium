@@ -5,7 +5,9 @@
 .selected {
     outline: green 2px solid;
 }
-
+.helpActive input:hover{
+    border: blue 2px dashed;
+}
 .hint {
     color: gray;
     letter-spacing: 0.2em;
