@@ -1,6 +1,6 @@
 {
     "manifest_version": 3,
-    "version":"2.5.4",
+    "version":"2.7.0",
     "name": "DeltaPremium",
     "permissions": [
         "activeTab",
@@ -35,7 +35,7 @@
                 "./src/js/functions/oppositesFunctions.js",
                 "./src/js/functions/hangmanFunctions.js",
                 "./src/js/functions/matchingFunctions.js",
-                "./src/js/functions/tableFunctions.js",
+                "./src/js/functions/textQuizFunctions.js",
                 "./src/js/functions/memoryFunctions.js"
             ],
             "css": [
@@ -47,13 +47,8 @@
         "default_popup": "./src/html/popup.html"
     },
     "background": {
-        "scripts": ["./src/js/service-worker.js"],
+        "service_worker": "./src/js/service-worker.js",
         "type": "module"
-    },
-    "browser_specific_settings": {
-    "gecko": {
-        "id": "deltaPremium@torus.uck.pk.edu.pl"
     }
-}
 }
 

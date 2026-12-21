@@ -1,10 +1,9 @@
-const api = typeof browser !== 'undefined' ? browser : chrome;
 console.log("BACKGROUND LOADED")
-api.storage.local.set({ "mode": "default" })
-api.runtime.onMessage.addListener((request, sender, sendResponse) => {
+browser.storage.local.set({ "mode": "default" })
+browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
     console.log("HELLO o/")
     if (request.action === "getSetting") {
-        api.storage.local.get(request.key)
+        browser.storage.local.get(request.key)
             .then((result) => {
                 console.log(result[request.key])
                 sendResponse({ success: true, value: result[request.key] });
@@ -23,21 +22,21 @@ api.runtime.onMessage.addListener((request, sender, sendResponse) => {
         )
         return true;
     }else if(request.action === "updateButtons"){
-        api.tabs.query({active:true,currentWindow:true},tab=>{
-            api.tabs.sendMessage(tab[0].id,{action:"Hi"})
+        browser.tabs.query({active:true,currentWindow:true},tab=>{
+            browser.tabs.sendMessage(tab[0].id,{action:"Hi"})
         })
     }
 });
 
 let infoPort=null
-api.runtime.onConnect.addListener((port)=>{
+browser.runtime.onConnect.addListener((port)=>{
     infoPort=port
 })
 
 
 async function handleVideo(url,prompt) {
     console.log(infoPort)
-    const API_KEY = (await api.storage.local.get("api")).api
+    const API_KEY = (await browser.storage.local.get("api")).api
     const urlB64=btoa(url)
     let uri=await getCookie(urlB64)
     if(!uri){
@@ -121,7 +120,7 @@ async function sleep(time) {
     return new Promise(resolve => setTimeout(resolve, time))
 }
 async function getCookie(cname) {
-    let cookie=await api.storage.local.get(cname)
+    let cookie=await browser.storage.local.get(cname)
     cookie=cookie[cname]
     const d = new Date();
     if(!cookie || cookie.exp<=d.getTime()-5*60*60*1000){//5 minute margin just to be safe
@@ -134,5 +133,5 @@ function setCookie(cname, cvalue, exdays) {
   let expires=d.getTime() + (exdays*24*60*60*1000);
   let temp={}
   temp[cname]={val:cvalue,exp:expires}
-  api.storage.local.set(temp)
+  browser.storage.local.set(temp)
 }

@@ -61,6 +61,9 @@ async function main() {
     if (document.querySelector("#tab")) {
         await prepTable();
     }
+    if(document.querySelector("#fragen")){
+        await prepTextQuiz()
+    }
 
     //-------------------------------------------------------------SOLVE
     solveButton.addEventListener("click", () => {
@@ -89,6 +92,9 @@ async function main() {
         } 
         else if (document.querySelector("#tab")) {
             tableSolver();
+        }
+        else if(document.querySelector("#fragen")){
+            textQuizSolver();
         }
         else{
             console.log("Unknown game")
@@ -132,6 +138,9 @@ async function main() {
             toggleHelp();
             tableHelper();
         }
+        else if(document.querySelector("#fragen")){
+            textQuizHelper();
+        }
         else{
             console.log("Unknown game")
         }
@@ -141,4 +150,19 @@ async function main() {
     }
 }
 
-applySettings().then(() => main());
+
+window.addEventListener("load",()=>{
+    let observer = new MutationObserver((mutations) => {
+        console.log(mutations)
+        if(mutations[0].type=="attributes" && mutations[0].target.id=="AppClientLoadingPanel"){
+            console.log("FUCKEYEAH")
+            applySettings().then(() => main());
+            observer.disconnect()
+        }
+    })
+    observer.observe(document.querySelector("body"), {
+        subtree: true,
+        childList:true,
+        attributes:true,
+    })
+})

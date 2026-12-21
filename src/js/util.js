@@ -33,7 +33,7 @@ function getJsonpUrl(){
 }
 async function getSetting(key) {
     try {
-        const response = await api.runtime.sendMessage({
+        const response = await browser.runtime.sendMessage({
             action: "getSetting",
             key: key,
         });

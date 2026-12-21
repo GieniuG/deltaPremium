@@ -1,15 +1,13 @@
-const api = typeof browser !== 'undefined' ? browser : chrome;
-
 document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
     checkbox.addEventListener('change', ()=>{
-        api.runtime.sendMessage({action:"updateButtons"})
+        browser.runtime.sendMessage({action:"updateButtons"})
         if(checkbox.id=='auto-solve'){
-            api.storage.local.set({"autoSolve":checkbox.checked})
+            browser.storage.local.set({"autoSolve":checkbox.checked})
         }else if(checkbox.id=='helper'){
-            api.storage.local.set({"helper":checkbox.checked})
+            browser.storage.local.set({"helper":checkbox.checked})
             changeModeEnabledStateTo(!checkbox.checked)
         }else if(checkbox.id=='mode'){
-            api.storage.local.set({"mode":checkbox.checked?"wordle":"default"})
+            browser.storage.local.set({"mode":checkbox.checked?"wordle":"default"})
         }
 
     });
@@ -17,7 +15,7 @@ document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
 });
 document.querySelectorAll('input[type="password"]').forEach(inp=>{
     inp.addEventListener('change',()=>{
-        api.storage.local.set({"api":inp.value})
+        browser.storage.local.set({"api":inp.value})
     })
 })
 
