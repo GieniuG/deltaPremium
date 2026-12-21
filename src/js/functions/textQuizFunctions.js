@@ -16,8 +16,6 @@ function textQuizHelper(){
     let question = document.querySelector("h3 div").childNodes[0].textContent.replaceAll("\n","\\n")
     let input = document.querySelector("#eingabe")
     input.value=answers[question]
-    answers[question]="AA"
-    console.log(answers)
 }
 function textQuizSolver(){
     while(!document.querySelector("#AppClientFeedbackPanel")){
